@@ -1063,3 +1063,4 @@ El **Sistema de Gestión Integral para Confecciones Soledad** transforma un nego
 **Versión:** 1.0  
 **Contacto:** grupo07sa@tecnoweb.org.bo
 
+

@@ -448,3 +448,4 @@ LISUSR["*"]
 **Sistema:** Confecciones Soledad - Analytics Dashboard v1.0  
 **Actualización:** Automática vía comandos por correo
 
+

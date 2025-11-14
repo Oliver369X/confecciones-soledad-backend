@@ -36,10 +36,19 @@ public class CommandProcessor {
         try {
             log.info("Procesando comando: {}", subject);
             
+            // Normalizar comillas: convertir comillas curvas a comillas rectas
+            String normalizedSubject = subject.trim()
+                .replace("\u201C", "\"")  // Comilla curva izquierda "
+                .replace("\u201D", "\"")  // Comilla curva derecha "
+                .replace("\u2018", "\"")  // Comilla simple izquierda '
+                .replace("\u2019", "\""); // Comilla simple derecha '
+            
             // Parsear el comando
-            Matcher matcher = COMMAND_PATTERN.matcher(subject.trim());
+            Matcher matcher = COMMAND_PATTERN.matcher(normalizedSubject);
             if (!matcher.matches()) {
-                return "Error: Formato de comando inválido. Use: COMANDO[\"parametros\"]";
+                return "Error: Formato de comando invalido. Use: COMANDO[\"parametros\"]\n\n" +
+                       "Ejemplo correcto: LISUSR[\"*\"]\n" +
+                       "Asegurese de usar comillas rectas (\") no comillas curvas";
             }
             
             String command = matcher.group(1).toUpperCase();
@@ -58,8 +67,14 @@ public class CommandProcessor {
     }
     
     private String[] parseParameters(String paramsStr) {
-        // Parsear parámetros entre comillas
-        Pattern paramPattern = Pattern.compile("\"([^\"]*)\"");
+        // Si el parámetro es simple (como "*"), aceptarlo sin comillas también
+        if (paramsStr.trim().equals("*")) {
+            return new String[]{"*"};
+        }
+        
+        // Parsear parámetros entre comillas (acepta comillas rectas y curvas)
+        // Usa Unicode escapes: \u201C=" \u201D=" \u0022="
+        Pattern paramPattern = Pattern.compile("[\"\u201C\u201D]([^\"\u201C\u201D]*)[\"\u201C\u201D]");
         Matcher matcher = paramPattern.matcher(paramsStr);
         
         List<String> params = new java.util.ArrayList<>();
@@ -531,7 +546,7 @@ public class CommandProcessor {
     
     private String help(String[] params) {
         String filtro = params.length > 0 ? params[0].trim().toUpperCase() : "*";
-        
+        System.out.println("Filtro: " + filtro);
         String[][] comandos = {
                 // CU1
                 {"CU1", "LISUSR", "LISUSR[\"*\"]", "Listar todos los usuarios"},

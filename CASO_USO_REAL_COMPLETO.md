@@ -1106,3 +1106,4 @@ Este caso demuestra que el sistema **NO es solo tecnología**, es una **herramie
 **Sistema:** Confecciones Soledad v1.0  
 **Caso:** Pedido #45 - Vestido de María González
 
+

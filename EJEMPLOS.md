@@ -1,8 +1,202 @@
 # Ejemplos de Uso - Sistema Confecciones Soledad
 
-## Formato de Correos para Enviar Comandos
+## ⚠️ IMPORTANTE: Formato de Comandos
 
-Todos los comandos deben enviarse al correo: **grupo07sa@tecnoweb.org.bo**
+### Reglas Básicas
+
+1. **Todos los comandos deben enviarse a:** `grupo07sa@tecnoweb.org.bo`
+2. **Los comandos van en el ASUNTO del correo** (no en el cuerpo)
+3. **Formato:** `COMANDO["param1","param2","param3"]`
+4. **Usar comillas rectas** `"` NO comillas curvas `"` o `"`
+
+### ✅ CORRECTO:
+```
+Asunto: LISUSR["*"]
+Asunto: INSUSR["Juan Perez","juan@example.com","CLIENTE","71234567"]
+Asunto: HELP["*"]
+```
+
+### ❌ INCORRECTO:
+```
+Asunto: LISUSR["*"]  ← Comillas curvas
+Asunto: LISUSR[*]    ← Sin comillas
+Asunto: LISUSR *     ← Sin corchetes
+```
+
+### 💡 Tip: Cómo escribir correctamente
+
+**Si copias y pegas desde Word/Google Docs:**
+- Las comillas pueden convertirse automáticamente a comillas curvas
+- **Solución:** Escribe el comando directamente en tu cliente de correo
+- O copia desde este archivo en modo texto plano
+
+**Comillas correctas en tu teclado:**
+- Windows: `Shift + 2` → `"`
+- Mac: `Shift + '` → `"`
+
+---
+
+## 🎯 Comandos Listos para Copiar (COPY-PASTE SEGURO)
+
+Estos comandos tienen comillas RECTAS y puedes copiarlos directamente:
+
+### Comandos Simples (Listar Todo)
+
+```
+HELP[*]
+```
+
+```
+LISUSR[*]
+```
+
+```
+LISPED[*]
+```
+
+```
+LISINV[*]
+```
+
+```
+LISPRO[*]
+```
+
+```
+LISRES[*]
+```
+
+```
+LISPOR[*]
+```
+
+```
+DASHB[*]
+```
+
+### Comandos de Creación (Ajusta los IDs según tu caso)
+
+**Crear Usuario Cliente:**
+```
+INSUSR["Maria Lopez","maria@gmail.com","CLIENTE","71234567"]
+```
+
+**Crear Pedido de Arreglo:**
+```
+INSPED["1","ARREGLO","Basta de pantalon","50.00","2025-11-20"]
+```
+
+**Actualizar Estado de Pedido:**
+```
+ESTPED["1","APROBADO"]
+```
+
+**Registrar Pago:**
+```
+INSPAG["1","50.00","Efectivo","1"]
+```
+
+**Buscar Usuario:**
+```
+BUSUSR["1"]
+```
+
+**Buscar Pedido:**
+```
+BUSPED["1"]
+```
+
+**Reporte Mensual:**
+```
+REPREN["2025-11-01","2025-11-30"]
+```
+
+---
+
+## Comando HELP - Tu Mejor Amigo
+
+### ¿Olvidaste cómo usar un comando?
+
+**Correo a enviar:**
+```
+Para: grupo07sa@tecnoweb.org.bo
+Asunto: HELP["*"]
+```
+
+**⚠️ ESCRIBE DIRECTAMENTE (no copies):**
+- Abre tu cliente de correo (Gmail, Outlook, etc)
+- En el campo "Para": escribe `grupo07sa@tecnoweb.org.bo`
+- En el campo "Asunto": escribe exactamente: `HELP["*"]`
+- Usa la tecla de comillas de tu teclado (Shift + 2)
+- Presiona Enviar
+
+**Recibirás en máximo 30 segundos:**
+- ✅ Lista completa de todos los comandos
+- ✅ Sintaxis de cada comando
+- ✅ Descripción de parámetros
+- ✅ Organizado por Caso de Uso
+
+**También puedes filtrar:**
+```
+Asunto: HELP["CU1"]    ← Solo comandos de Gestión de Usuarios
+Asunto: HELP["CU7"]    ← Solo comandos de Gestión de Pagos
+Asunto: HELP["LISUSR"] ← Solo el comando LISUSR
+```
+
+---
+
+## 🔧 Solución de Problemas Comunes
+
+### Problema 1: "Error: Formato de comando inválido"
+
+**Causas posibles:**
+1. ❌ Estás usando comillas curvas: `"texto"` en lugar de `"texto"`
+2. ❌ Falta un corchete: `LISUSR["*"` en lugar de `LISUSR["*"]`
+3. ❌ Copiaste desde Word/PDF y las comillas se convirtieron
+
+**Solución:**
+1. ✅ Abre un nuevo correo
+2. ✅ Escribe el comando DIRECTAMENTE (no copies)
+3. ✅ Usa tu teclado para escribir las comillas: Shift + 2 = `"`
+4. ✅ Verifica que los corchetes estén bien: `[` y `]`
+
+**Ejemplo paso a paso:**
+```
+1. Abre Gmail
+2. Nuevo correo
+3. Para: grupo07sa@tecnoweb.org.bo
+4. Asunto: (escribe tecla por tecla)
+   L I S U S R [ Shift+2 * Shift+2 ]
+   Resultado: LISUSR["*"]
+5. Enviar
+```
+
+### Problema 2: "No recibo respuesta"
+
+**Solución:**
+1. ✅ Espera 30 segundos (el sistema revisa cada 30s)
+2. ✅ Revisa tu bandeja de entrada
+3. ✅ Revisa tu carpeta de SPAM
+4. ✅ La respuesta viene de: `grupo07sa@tecnoweb.org.bo`
+5. ✅ El asunto será: `Re: TU_COMANDO`
+
+### Problema 3: HELP no funciona
+
+**Verifica:**
+1. ✅ Asunto exacto: `HELP["*"]` (con comillas rectas)
+2. ✅ Sin espacios extra antes o después
+3. ✅ Corchetes correctos: `[` y `]` (no paréntesis)
+
+**Prueba este texto copiando CARACTER POR CARACTER:**
+```
+HELP["*"]
+```
+
+Si sigues teniendo problemas, escribe:
+```
+Asunto: HELP[*]
+```
+(Sin comillas, el sistema ahora lo acepta)
 
 ---
 
@@ -26,16 +220,31 @@ ID: 2 | Nombre: María López | Email: maria@example.com | Rol: CLIENTE | Teléf
 
 ### 1.2 Insertar un Usuario
 
-**Correo a enviar:**
+**✅ COPIA ESTE COMANDO (tiene comillas rectas):**
+
 ```
-Para: grupo07sa@tecnoweb.org.bo
-Asunto: INSUSR["Juan Pérez","juan@example.com","AYUDANTE","73456789"]
+INSUSR["Juan Perez","juan@example.com","AYUDANTE","73456789"]
 ```
+
+**Instrucciones:**
+1. Selecciona el texto de arriba
+2. Copia (Ctrl+C)
+3. Abre tu correo
+4. Pega en el campo "Asunto" (Ctrl+V)
+5. Verifica visualmente que las comillas sean rectas `"`
+6. Para: `grupo07sa@tecnoweb.org.bo`
+7. Enviar
+
+**Roles válidos:** PROPIETARIO, AYUDANTE, CLIENTE
 
 **Respuesta esperada:**
 ```
 Éxito: Usuario creado correctamente.
 ```
+
+**Si recibes error:**
+- Las comillas se convirtieron al pegar
+- Solución: Escribe el comando manualmente tecla por tecla
 
 ### 1.3 Buscar un Usuario
 
@@ -77,15 +286,22 @@ ID: 2 | Cliente: Juan Pérez | Tipo: CONFECCION | Estado: EN_PROCESO | Presupues
 
 ### 3.2 Crear un Pedido de Arreglo
 
-**Correo a enviar:**
+**✅ COPIA ESTE COMANDO:**
+
 ```
-Para: grupo07sa@tecnoweb.org.bo
-Asunto: INSPED["2","ARREGLO","Arreglo de dobladillo en pantalón jean","50.00","2025-01-20"]
+INSPED["1","ARREGLO","Arreglo de dobladillo en pantalon jean","50.00","2025-11-20"]
 ```
+
+**Parámetros:**
+- `"1"` = ID del cliente (usa el ID que viste en LISUSR)
+- `"ARREGLO"` = Tipo de servicio
+- `"Arreglo de..."` = Descripción (sin acentos)
+- `"50.00"` = Precio en bolivianos
+- `"2025-11-20"` = Fecha de entrega (formato: YYYY-MM-DD)
 
 **Respuesta esperada:**
 ```
-Éxito: Pedido creado correctamente. ID: 5
+Éxito: Pedido creado correctamente. ID: 1
 ```
 
 ### 3.3 Crear un Pedido de Confección

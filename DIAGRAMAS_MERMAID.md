@@ -679,3 +679,4 @@ gantt
 **Sistema:** Confecciones Soledad v1.0  
 **Diagramas:** 10 visualizaciones profesionales
 
+

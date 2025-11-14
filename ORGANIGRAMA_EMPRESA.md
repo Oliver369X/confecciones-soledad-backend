@@ -238,3 +238,4 @@ Si el negocio crece, se podría:
 **Sistema:** Confecciones Soledad - Gestión Integral v1.0  
 **Contacto:** grupo07sa@tecnoweb.org.bo
 
+

@@ -43,12 +43,15 @@ public class ClientSMTP {
             sendCommand(salida, entrada, "RCPT TO: <" + userReceiving + ">\r\n");
             sendCommand(salida, entrada, "DATA\r\n");
             
-            // Enviar headers y contenido del mensaje
+            // Limpiar el mensaje: eliminar todos los \r primero para evitar duplicados
+            String cleanMessage = message.replace("\r", "");
+            
+            // Construir email con saltos de línea correctos (\r\n) como en tecno_proyect
             String emailContent = "From: " + emisor + "\r\n" +
                                  "To: " + userReceiving + "\r\n" +
                                  "Subject: Re: " + originalSubject + "\r\n" +
                                  "\r\n" +
-                                 message.replace("\n", "\r\n") + "\r\n.\r\n";
+                                 cleanMessage.replace("\n", "\r\n") + "\r\n.\r\n";
             
             salida.writeBytes(emailContent);
             String dataResponse = readResponse(entrada);

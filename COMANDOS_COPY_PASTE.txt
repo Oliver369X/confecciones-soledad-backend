@@ -1,0 +1,216 @@
+================================================
+COMANDOS LISTOS PARA COPIAR Y PEGAR
+Sistema Confecciones Soledad
+================================================
+
+IMPORTANTE: Estos comandos tienen comillas RECTAS.
+Puedes copiarlos directamente al asunto de tu correo.
+
+================================================
+COMANDOS SIMPLES (sin parametros complejos)
+================================================
+
+HELP[*]
+
+LISUSR[*]
+
+LISPED[*]
+
+LISINV[*]
+
+LISPRO[*]
+
+LISRES[*]
+
+LISPOR[*]
+
+DASHB[*]
+
+================================================
+GESTION DE USUARIOS
+================================================
+
+INSUSR["Maria Lopez","maria@gmail.com","CLIENTE","71234567"]
+
+INSUSR["Juan Perez","juan@gmail.com","AYUDANTE","72345678"]
+
+INSUSR["Pedro Sanchez","pedro@gmail.com","CLIENTE","73456789"]
+
+UPDUSR["1","Maria Lopez Actualizada","maria@gmail.com","CLIENTE","71234567"]
+
+DELUSR["5"]
+
+BUSUSR["1"]
+
+================================================
+GESTION DE PEDIDOS
+================================================
+
+INSPED["1","ARREGLO","Basta de pantalon jean","50.00","2025-11-20"]
+
+INSPED["2","CONFECCION","Vestido de fiesta","350.00","2025-12-15"]
+
+ESTPED["1","APROBADO"]
+
+ESTPED["1","EN_PROCESO"]
+
+ESTPED["1","LISTO_ENTREGA"]
+
+ESTPED["1","ENTREGADO"]
+
+BUSPED["1"]
+
+================================================
+GESTION DE INVENTARIO
+================================================
+
+INSINV["Hilo Negro","CONO","10"]
+
+INSINV["Tela Jean","METRO","20"]
+
+INSINV["Botones","UNIDAD","100"]
+
+INGRES["1","5","8.50","1"]
+
+SALIDA["1","1","0.5","1"]
+
+================================================
+GESTION DE PROMOCIONES
+================================================
+
+INSPRO["VERANO25","Descuento verano","PORCENTAJE","15","2025-12-01","2026-03-31"]
+
+INSPRO["DESCUENTO50","Descuento fijo","MONTO_FIJO","50","2025-11-01","2025-12-31"]
+
+================================================
+GESTION DE RESENAS
+================================================
+
+INSRES["1","1","5","Excelente trabajo"]
+
+INSRES["2","2","4","Muy buen servicio"]
+
+APRRES["1"]
+
+================================================
+GESTION DE PAGOS
+================================================
+
+INSPAG["1","50.00","Efectivo","1"]
+
+INSPAG["2","100.00","QR","1"]
+
+INSPAG["3","200.00","Transferencia","1"]
+
+LISPAG["1"]
+
+================================================
+GESTION DE PORTAFOLIO
+================================================
+
+INSPOR["Arreglo de pantalon","Dobladillo perfecto","https://ejemplo.com/img1.jpg","https://ejemplo.com/antes.jpg","https://ejemplo.com/despues.jpg"]
+
+================================================
+REPORTES
+================================================
+
+REPREN["2025-11-01","2025-11-30"]
+
+REPREN["2025-10-01","2025-10-31"]
+
+REPREN["2025-01-01","2025-12-31"]
+
+================================================
+INSTRUCCIONES DE USO
+================================================
+
+1. Abre este archivo en un editor de texto plano (Notepad, VS Code)
+2. Copia el comando que necesites
+3. Abre tu correo (Gmail, Outlook)
+4. Pega en el campo "Asunto"
+5. Para: grupo07sa@tecnoweb.org.bo
+6. Enviar
+7. Espera 30 segundos
+8. Revisa tu bandeja de entrada
+
+================================================
+TIPS
+================================================
+
+- SIEMPRE verifica que las comillas sean rectas "
+- Si recibes error de formato, escribe manualmente
+- Usa HELP[*] para ver todos los comandos
+- Los IDs deben existir en la base de datos
+- Las fechas son formato: YYYY-MM-DD
+- Los decimales usan punto: 50.00 (no coma)
+
+================================================
+COMANDOS QUE NECESITAS EJECUTAR PRIMERO
+================================================
+
+Antes de crear pedidos, necesitas usuarios:
+1. LISUSR[*]          <- Ver usuarios existentes
+2. INSUSR[...]        <- Crear usuario si no existe
+3. INSPED[...]        <- Ahora puedes crear pedido
+
+Antes de registrar pagos, necesitas pedidos:
+1. LISPED[*]          <- Ver pedidos existentes
+2. INSPED[...]        <- Crear pedido si no existe
+3. INSPAG[...]        <- Ahora puedes registrar pago
+
+Antes de crear reseñas, el pedido debe estar ENTREGADO:
+1. BUSPED["1"]        <- Ver estado del pedido
+2. ESTPED["1","ENTREGADO"]  <- Entregar si está listo
+3. INSRES[...]        <- Ahora puedes crear reseña
+
+================================================
+EJEMPLO DE SECUENCIA COMPLETA
+================================================
+
+# Paso 1: Ver que hay en el sistema
+LISUSR[*]
+
+# Paso 2: Crear un cliente
+INSUSR["Ana Rodriguez","ana@gmail.com","CLIENTE","71111111"]
+
+# Paso 3: Ver usuarios (deberia aparecer Ana)
+LISUSR[*]
+
+# Paso 4: Crear pedido para Ana (usa su ID, ejemplo: 2)
+INSPED["2","ARREGLO","Basta de vestido","80.00","2025-11-18"]
+
+# Paso 5: Ver pedidos (deberia aparecer)
+LISPED[*]
+
+# Paso 6: Aprobar pedido (usa el ID del pedido, ejemplo: 1)
+ESTPED["1","APROBADO"]
+
+# Paso 7: Iniciar trabajo
+ESTPED["1","EN_PROCESO"]
+
+# Paso 8: Marcar listo
+ESTPED["1","LISTO_ENTREGA"]
+
+# Paso 9: Registrar pago
+INSPAG["1","80.00","Efectivo","1"]
+
+# Paso 10: Entregar
+ESTPED["1","ENTREGADO"]
+
+# Paso 11: Cliente deja resena
+INSRES["1","2","5","Excelente atencion"]
+
+# Paso 12: Aprobar resena
+APRRES["1"]
+
+# Paso 13: Ver dashboard
+DASHB[*]
+
+# Paso 14: Ver reporte del mes
+REPREN["2025-11-01","2025-11-30"]
+
+================================================
+FIN DEL ARCHIVO
+================================================
+
+
