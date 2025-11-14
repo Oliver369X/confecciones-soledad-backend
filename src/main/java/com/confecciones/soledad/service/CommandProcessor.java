@@ -114,7 +114,10 @@ public class CommandProcessor {
             case "REPREN" -> reporteRentabilidad(params);
             case "DASHB" -> dashboard(params);
             
-            default -> "Error: Comando no reconocido. Comandos disponibles: LISUSR, INSUSR, LISPED, INSPED, LISINV, INSINV, LISPRO, INSPRO, LISRES, INSRES, LISPAG, INSPAG, LISPOR, INSPOR, REPREN, DASHB";
+            // Ayuda general
+            case "HELP" -> help(params);
+            
+            default -> "Error: Comando no reconocido. Comandos disponibles: HELP, LISUSR, INSUSR, LISPED, INSPED, LISINV, INSINV, LISPRO, INSPRO, LISRES, INSRES, LISPAG, INSPAG, LISPOR, INSPOR, REPREN, DASHB. Use HELP[\"*\"] para ver detalles.";
         };
     }
     
@@ -524,6 +527,71 @@ public class CommandProcessor {
                 dashboard.get("listosEntrega"),
                 dashboard.get("entregados"),
                 dashboard.get("cancelados"));
+    }
+    
+    private String help(String[] params) {
+        String filtro = params.length > 0 ? params[0].trim().toUpperCase() : "*";
+        
+        String[][] comandos = {
+                // CU1
+                {"CU1", "LISUSR", "LISUSR[\"*\"]", "Listar todos los usuarios"},
+                {"CU1", "INSUSR", "INSUSR[\"nombre\",\"email\",\"rol\",\"telefono\"]", "Crear usuario (roles: PROPIETARIO, AYUDANTE, CLIENTE)"},
+                {"CU1", "UPDUSR", "UPDUSR[\"id\",\"nombre\",\"email\",\"rol\",\"telefono\"]", "Actualizar usuario"},
+                {"CU1", "DELUSR", "DELUSR[\"id\"]", "Eliminar usuario por ID"},
+                {"CU1", "BUSUSR", "BUSUSR[\"id\"]", "Buscar usuario por ID"},
+                
+                // CU3
+                {"CU3", "LISPED", "LISPED[\"*\"]", "Listar pedidos"},
+                {"CU3", "INSPED", "INSPED[\"clienteId\",\"tipoServicio\",\"descripcion\",\"presupuesto\",\"fechaEntrega\"]", "Crear pedido (tipo: ARREGLO/CONFECCION)"},
+                {"CU3", "ESTPED", "ESTPED[\"pedidoId\",\"nuevoEstado\"]", "Cambiar estado del pedido"},
+                {"CU3", "BUSPED", "BUSPED[\"id\"]", "Buscar pedido por ID"},
+                
+                // CU4
+                {"CU4", "LISINV", "LISINV[\"*\"]", "Listar inventario"},
+                {"CU4", "INSINV", "INSINV[\"nombre\",\"unidadMedida\",\"stockInicial\"]", "Crear ítem de inventario"},
+                {"CU4", "INGRES", "INGRES[\"itemId\",\"cantidad\",\"costoUnitario\",\"usuarioId\"]", "Registrar ingreso de stock"},
+                {"CU4", "SALIDA", "SALIDA[\"itemId\",\"pedidoId\",\"cantidad\",\"usuarioId\"]", "Registrar salida para un pedido"},
+                
+                // CU5
+                {"CU5", "LISPRO", "LISPRO[\"*\"]", "Listar promociones"},
+                {"CU5", "INSPRO", "INSPRO[\"codigo\",\"descripcion\",\"tipo\",\"valor\",\"fechaInicio\",\"fechaFin\"]", "Crear promoción (tipo: PORCENTAJE/MONTO_FIJO)"},
+                
+                // CU6
+                {"CU6", "LISRES", "LISRES[\"*\"]", "Listar reseñas publicadas"},
+                {"CU6", "INSRES", "INSRES[\"pedidoId\",\"clienteId\",\"calificacion\",\"comentario\"]", "Registrar reseña (1..5)"},
+                {"CU6", "APRRES", "APRRES[\"resenaId\"]", "Aprobar reseña"},
+                
+                // CU7
+                {"CU7", "LISPAG", "LISPAG[\"pedidoId\"]", "Listar pagos de un pedido"},
+                {"CU7", "INSPAG", "INSPAG[\"pedidoId\",\"monto\",\"metodoPago\",\"confirmadoPorId\"]", "Registrar pago"},
+                
+                // CU2
+                {"CU2", "LISPOR", "LISPOR[\"*\"]", "Listar ítems del portafolio"},
+                {"CU2", "INSPOR", "INSPOR[\"titulo\",\"descripcion\",\"imgPrincipal\",\"imgAntes\",\"imgDespues\"]", "Crear ítem del portafolio"},
+                
+                // CU8
+                {"CU8", "REPREN", "REPREN[\"fechaInicio\",\"fechaFin\"]", "Reporte de rentabilidad (yyyy-MM-dd)"},
+                {"CU8", "DASHB", "DASHB[\"*\"]", "Dashboard de estados de pedidos"}
+        };
+        
+        StringBuilder sb = new StringBuilder("=== Guía Rápida de Comandos ===\n\n");
+        sb.append("Formato general: COMANDO[\"param1\",\"param2\",...]\n");
+        sb.append("Ejemplo: INSPED[\"1\",\"ARREGLO\",\"Basta de pantalón\",\"150.00\",\"2025-11-30\"]\n");
+        sb.append("Puedes filtrar con HELP[\"CU7\"] o HELP[\"INSPAG\"].\n\n");
+        sb.append(String.format("%-6s | %-8s | %-55s | %s%n", "CU", "Comando", "Sintaxis", "Descripción"));
+        sb.append("-----------------------------------------------------------------------------------------------\n");
+        
+        for (String[] info : comandos) {
+            boolean coincide = "*".equals(filtro)
+                    || info[0].equalsIgnoreCase(filtro)
+                    || info[1].equalsIgnoreCase(filtro);
+            if (coincide) {
+                sb.append(String.format("%-6s | %-8s | %-55s | %s%n",
+                        info[0], info[1], info[2], info[3]));
+            }
+        }
+        
+        return sb.toString();
     }
 }
 
