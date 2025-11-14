@@ -237,6 +237,11 @@ curl http://localhost:8081/api/health
 curl http://localhost:8081/api/commands
 ```
 
+### Ayuda detallada de comandos (documentación viva)
+```bash
+curl http://localhost:8081/api/help
+```
+
 ### Probar un Comando Manualmente
 ```bash
 curl -X POST "http://localhost:8081/api/test-command?subject=LISUSR[\"*\"]&senderEmail=test@ejemplo.com"
@@ -335,3 +340,157 @@ Proyecto académico - Universidad Autónoma Gabriel René Moreno
 
 Para problemas o consultas, enviar un correo a: grupo07sa@tecnoweb.org.bo
 
+# Arquitectura del Sistema
+
+- **Capa de Entrada**
+- **Correo**: POP3 para leer asuntos como comandos; SMTP para enviar respuestas.
+- **REST (testing manual)**: Endpoints en `EmailTestController` bajo `/api`.
+- **Capa de Aplicación (Servicios)**
+- `EmailMonitoringService`: Monitorea correos cada `email.monitoring.interval` ms y procesa cada mensaje.
+- `CommandProcessor`: Parsea el asunto y enruta a los servicios de dominio.
+- **Capa de Dominio**
+- Servicios: `UsuarioService`, `PedidoService`, `InventarioService`, `PromocionService`, `PagoService`, `ResenaService`, `PortafolioService`, `ReporteService`.
+- Entidades JPA: `Usuario`, `Pedido`, `InventarioItem`, `MovimientoInventario`, `Promocion`, `Pago`, `Resena`, `PortafolioItem`.
+- Repositorios Spring Data JPA para persistencia en PostgreSQL.
+- **Infraestructura**
+- `ClientPOP` (POP3) y `ClientSMTP` (SMTP) basados en Jakarta Mail/Spring Mail.
+- Configuración en `application.properties` y sobrescribible por variables de entorno.
+
+Diagrama lógico (texto):
+
+Usuario -> Email (Asunto=Comando) -> POP3 (ClientPOP) -> EmailMonitoringService -> CommandProcessor -> Servicios/Repositorios -> PostgreSQL
+                                                                                         |-> SMTP (ClientSMTP) -> Respuesta por correo
+
+# Flujo de Procesamiento de Emails
+
+- **Monitoreo**: `@Scheduled` en `EmailMonitoringService.monitorEmails()` con `fixedDelay` configurable.
+- **Lectura**: `ClientPOP.getUnreadEmails()` obtiene asunto y remitente de cada mensaje de INBOX.
+- **Parsing**: `CommandProcessor` valida formato `COMANDO["param1",...]` y extrae parámetros.
+- **Ejecución**: Switch por comando invoca el servicio correspondiente.
+- **Respuesta**: `ClientSMTP.sendReply(to, subject, body)` envía el resultado al remitente.
+- **Limpieza**: Si se envía respuesta OK, se marca el mensaje para eliminación con `ClientPOP.deleteMessage(n)`.
+
+# Configuración por Variables de Entorno
+
+Las propiedades pueden sobrescribirse con variables de entorno (estándar Spring Boot). Equivalencias comunes:
+
+- Base de datos
+  - `SPRING_DATASOURCE_URL`
+  - `SPRING_DATASOURCE_USERNAME`
+  - `SPRING_DATASOURCE_PASSWORD`
+- POP3
+  - `MAIL_POP3_HOST`
+  - `MAIL_POP3_PORT`
+  - `MAIL_POP3_USERNAME`
+  - `MAIL_POP3_PASSWORD`
+- SMTP
+  - `SPRING_MAIL_HOST`
+  - `SPRING_MAIL_PORT`
+  - `SPRING_MAIL_USERNAME`
+  - `SPRING_MAIL_PASSWORD`
+- App
+  - `SERVER_PORT` (por defecto 8081)
+  - `EMAIL_MONITORING_INTERVAL` (ms, por defecto 30000)
+
+Sugerencia: evitar hardcodear credenciales en `application.properties` y usar variables de entorno en despliegues.
+
+# Perfiles y Ejecución Local
+
+- **Perfil por defecto**: Usa PostgreSQL remoto y servidores de correo configurados en `application.properties`.
+- **Tests**: Incluye dependencias H2 para pruebas. Puedes crear `src/test/resources/application-test.properties` y ejecutar con `-Dspring.profiles.active=test` si se requiere un perfil aislado.
+
+Ejemplos:
+
+```bash
+# Ejecutar con variables de entorno
+SERVER_PORT=8081 EMAIL_MONITORING_INTERVAL=45000 \
+SPRING_DATASOURCE_URL="jdbc:postgresql://host:5432/db" \
+SPRING_DATASOURCE_USERNAME="user" SPRING_DATASOURCE_PASSWORD="pass" \
+mvn spring-boot:run
+```
+
+# Build y Despliegue
+
+- **Compilar**: `mvn clean package`
+- **Ejecutar JAR**:
+
+```bash
+java -jar target/confecciones-soledad-backend-1.0.0.jar \
+  --server.port=8081 \
+  --email.monitoring.interval=30000 \
+  --spring.datasource.url=jdbc:postgresql://host:5432/db \
+  --spring.datasource.username=user \
+  --spring.datasource.password=pass \
+  --spring.mail.host=mail.host --spring.mail.port=25 \
+  --spring.mail.username=user@host --spring.mail.password=pass
+```
+
+# Troubleshooting
+
+- **No llegan respuestas por correo**
+  - Verificar `spring.mail.*` y conectividad a SMTP.
+  - Revisar logs `org.springframework.mail=DEBUG`.
+- **No se leen correos**
+  - Verificar `mail.pop3.*` y que INBOX tenga mensajes.
+  - Confirmar que no requiera TLS (`starttls` está deshabilitado por defecto).
+- **Errores de comando**
+  - Asegurar formato exacto del asunto y comillas dobles.
+  - Revisar parámetros obligatorios por comando.
+- **Conexión a BD**
+  - Validar URL, usuario y password de PostgreSQL y accesibilidad de red.
+
+# Seguridad
+
+- No commitear credenciales reales en repositorios públicos.
+- Usar variables de entorno/secret managers en despliegues.
+- Validar y sanear entrada: el sistema parsea comandos desde el asunto; evitar ejecutar comandos de remitentes no autorizados si se requiere restricción (p. ej. whitelists a nivel de `EmailMonitoringService`).
+- Limitar logs sensibles (ocultar passwords/hosts si se publican logs).
+
+# Limitaciones y Próximos Pasos
+
+- No hay autenticación/autorización por remitente; se puede añadir lista blanca o tokens en el asunto.
+- No hay Dockerfile ni orquestación; puede añadirse contenedor y CI/CD.
+- No hay validaciones profundas de dominio (p. ej. formato de teléfono, rangos de montos) en todos los comandos; se pueden fortalecer.
+- Añadir perfiles separados (dev/test/prod) y `application-*.properties` dedicados.
+- Documentar colección Postman para los endpoints REST de testing.
+
+# Docker y Orquestación
+
+- **Prerequisitos**: Docker 24+, Docker Compose v2.
+- **Archivos**: `Dockerfile`, `docker-compose.yml`, `.env.example`.
+
+## Variables de entorno
+
+Puedes copiar `.env.example` a `.env` y ajustar valores:
+
+```bash
+cp .env.example .env
+```
+
+Variables clave:
+
+- App: `SERVER_PORT`, `EMAIL_MONITORING_INTERVAL`
+- DB: `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`
+- Mail: `SPRING_MAIL_HOST`, `SPRING_MAIL_PORT`, `SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD`
+
+## Levantar con Compose
+
+```bash
+docker compose build
+docker compose up -d
+
+# Verificar
+curl http://localhost:${SERVER_PORT:-8081}/api/health
+curl http://localhost:${SERVER_PORT:-8081}/api/help
+```
+
+## Parar
+
+```bash
+docker compose down
+```
+
+## Notas
+
+- El servicio `app` espera que `postgres` esté saludable antes de iniciar.
+- En producción, usa secretos/variables de entorno en lugar de credenciales en texto plano.

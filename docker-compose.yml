@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: soledad_postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-db_grupo07sa}
+      POSTGRES_USER: ${POSTGRES_USER:-grupo07sa}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-grup007grup007*}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/00_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-grupo07sa} -d ${POSTGRES_DB:-db_grupo07sa}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: confecciones_soledad_app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: ${SERVER_PORT:-8081}
+      EMAIL_MONITORING_INTERVAL: ${EMAIL_MONITORING_INTERVAL:-30000}
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL:-jdbc:postgresql://postgres:5432/db_grupo07sa}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-grupo07sa}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-grup007grup007*}
+      SPRING_MAIL_HOST: ${SPRING_MAIL_HOST:-mail.tecnoweb.org.bo}
+      SPRING_MAIL_PORT: ${SPRING_MAIL_PORT:-25}
+      SPRING_MAIL_USERNAME: ${SPRING_MAIL_USERNAME:-grupo07sa@tecnoweb.org.bo}
+      SPRING_MAIL_PASSWORD: ${SPRING_MAIL_PASSWORD:-grup007grup007*}
+    ports:
+      - "${SERVER_PORT:-8081}:${SERVER_PORT:-8081}"
+
+volumes:
+  pgdata:

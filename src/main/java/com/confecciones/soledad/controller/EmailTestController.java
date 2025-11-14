@@ -108,5 +108,60 @@ public class EmailTestController {
         
         return ResponseEntity.ok(commands);
     }
+    
+    @GetMapping("/help")
+    public ResponseEntity<Map<String, Object>> help() {
+        Map<String, Object> help = new HashMap<>();
+        
+        help.put("CU1_GestionUsuarios", new Object[]{
+                Map.of("syntax", "LISUSR[\"*\"]", "desc", "Listar todos los usuarios"),
+                Map.of("syntax", "INSUSR[\"nombre\",\"email\",\"rol\",\"telefono\"]", "desc", "Insertar un nuevo usuario (roles: PROPIETARIO, AYUDANTE, CLIENTE)"),
+                Map.of("syntax", "UPDUSR[\"id\",\"nombre\",\"email\",\"rol\",\"telefono\"]", "desc", "Actualizar un usuario por ID"),
+                Map.of("syntax", "DELUSR[\"id\"]", "desc", "Eliminar un usuario por ID"),
+                Map.of("syntax", "BUSUSR[\"id\"]", "desc", "Buscar un usuario por ID")
+        });
+        
+        help.put("CU3_GestionPedidos", new Object[]{
+                Map.of("syntax", "LISPED[\"*\"]", "desc", "Listar todos los pedidos"),
+                Map.of("syntax", "INSPED[\"clienteId\",\"tipoServicio\",\"descripcion\",\"presupuesto\",\"fechaEntrega\"]", "desc", "Insertar pedido (tipos: ARREGLO, CONFECCION; fecha: yyyy-MM-dd)"),
+                Map.of("syntax", "ESTPED[\"pedidoId\",\"nuevoEstado\"]", "desc", "Actualizar estado del pedido"),
+                Map.of("syntax", "BUSPED[\"id\"]", "desc", "Buscar un pedido por ID")
+        });
+        
+        help.put("CU4_GestionInventario", new Object[]{
+                Map.of("syntax", "LISINV[\"*\"]", "desc", "Listar inventario"),
+                Map.of("syntax", "INSINV[\"nombre\",\"unidadMedida\",\"stockInicial\"]", "desc", "Crear ítem de inventario"),
+                Map.of("syntax", "INGRES[\"itemId\",\"cantidad\",\"costoUnitario\",\"usuarioId\"]", "desc", "Registrar ingreso de inventario"),
+                Map.of("syntax", "SALIDA[\"itemId\",\"pedidoId\",\"cantidad\",\"usuarioId\"]", "desc", "Registrar salida hacia un pedido")
+        });
+        
+        help.put("CU5_GestionPromociones", new Object[]{
+                Map.of("syntax", "LISPRO[\"*\"]", "desc", "Listar promociones"),
+                Map.of("syntax", "INSPRO[\"codigo\",\"descripcion\",\"tipo\",\"valor\",\"fechaInicio\",\"fechaFin\"]", "desc", "Crear promoción (tipos: PORCENTAJE, MONTO_FIJO)")
+        });
+        
+        help.put("CU6_GestionResenas", new Object[]{
+                Map.of("syntax", "LISRES[\"*\"]", "desc", "Listar reseñas publicadas"),
+                Map.of("syntax", "INSRES[\"pedidoId\",\"clienteId\",\"calificacion\",\"comentario\"]", "desc", "Crear reseña (calificación 1..5)"),
+                Map.of("syntax", "APRRES[\"resenaId\"]", "desc", "Aprobar reseña")
+        });
+        
+        help.put("CU7_GestionPagos", new Object[]{
+                Map.of("syntax", "LISPAG[\"pedidoId\"]", "desc", "Listar pagos de un pedido"),
+                Map.of("syntax", "INSPAG[\"pedidoId\",\"monto\",\"metodoPago\",\"confirmadoPorId\"]", "desc", "Registrar pago")
+        });
+        
+        help.put("CU2_GestionPortafolio", new Object[]{
+                Map.of("syntax", "LISPOR[\"*\"]", "desc", "Listar portafolio"),
+                Map.of("syntax", "INSPOR[\"titulo\",\"descripcion\",\"imgPrincipal\",\"imgAntes\",\"imgDespues\"]", "desc", "Crear ítem de portafolio")
+        });
+        
+        help.put("CU8_Reportes", new Object[]{
+                Map.of("syntax", "REPREN[\"fechaInicio\",\"fechaFin\"]", "desc", "Reporte de rentabilidad (fecha: yyyy-MM-dd)"),
+                Map.of("syntax", "DASHB[\"*\"]", "desc", "Dashboard de pedidos")
+        });
+        
+        return ResponseEntity.ok(help);
+    }
 }
 
